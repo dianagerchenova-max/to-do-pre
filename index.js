@@ -29,16 +29,27 @@ function createItem(item) {
 
 	textElement.textContent = item;
 
-	deleteButton.addEventListener('click', evt => {
+	deleteButton.addEventListener('click', () => {
 		clone.remove();
 		const items = getTasksFromDOM();
 		saveTasks(items);
 	})
 
-	duplicateButton.addEventListener('click', evt => {
+	duplicateButton.addEventListener('click', () => {
 		const itemName = textElement.textContent;
 		const newItem = createItem(itemName);
 		listElement.prepend(newItem);
+		const items = getTasksFromDOM();
+		saveTasks(items);
+	})
+
+	editButton.addEventListener('click', () => {
+		textElement.setAttribute("contenteditable", "true");
+		textElement.focus();
+	})
+
+	textElement.addEventListener('blur', () => {
+		textElement.setAttribute("contenteditable", "false");
 		const items = getTasksFromDOM();
 		saveTasks(items);
 	})
