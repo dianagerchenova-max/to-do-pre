@@ -34,15 +34,30 @@ function createItem(item) {
 }
 
 function getTasksFromDOM() {
-
+	const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
+	const tasks = [];
+	itemsNamesElements.forEach(item => {
+		tasks.push(item.textContent);
+	})
+	return tasks;
 }
 
 function saveTasks(tasks) {
-
+	localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
 items = loadTasks();
 items.forEach( item => {
 	const itemElement = createItem(item);
 	listElement.append(itemElement);
+})
+
+formElement.addEventListener('submit', evt => {
+	evt.preventDefault();
+	const taskText = inputElement.value; 
+	const newItem = createItem(taskText);
+	listElement.prepend(newItem);
+	items = getTasksFromDOM();
+	saveTasks(items);
+	inputElement.remove();
 })
